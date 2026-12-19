@@ -2,6 +2,11 @@ const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const artworkRoutes = require("./routes/artworkRoutes");
+const slotRoutes = require("./routes/slotRoutes");
+const applicationRoutes = require("./routes/applicationRoutes");
+const { notFound, errorHandler } = require("./middleware/errorHandler");
 
 // Load the values from the .env file
 dotenv.config();
@@ -19,6 +24,16 @@ app.use(express.json()); // lets the server read JSON sent in requests
 app.get("/api/health", (req, res) => {
   res.json({ message: "Art Gallery API is running" });
 });
+
+// Our routes
+app.use("/api/auth", authRoutes);
+app.use("/api/artworks", artworkRoutes);
+app.use("/api/slots", slotRoutes);
+app.use("/api/applications", applicationRoutes);
+
+// These two must come AFTER all routes
+app.use(notFound);
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
